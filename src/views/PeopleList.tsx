@@ -14,23 +14,27 @@ export default function PeopleList() {
       <h1 className="text-xl font-bold text-gray-700">People</h1>
 
       <div className="flex flex-col gap-3">
-        {peopleWithYears.map((person) => (
-          <Link
-            key={person.id}
-            to={`/person/${person.id}`}
-            className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-violet-500"
-          >
-            <img
-              src="/img.png"
-              alt={person.name}
-              className="w-10 h-10 rounded-full border-2 border-violet-500 object-cover"
-            />
-            <div>
-              <div className="font-bold text-gray-700">{person.name}</div>
-              <div className="text-gray-600">{person.ageInYears} years old</div>
-            </div>
-          </Link>
-        ))}
+        {peopleWithYears.length > 0 ? (
+          peopleWithYears.map((person) => (
+            <Link
+              key={person.id}
+              to={`/person/${person.id}`}
+              className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-violet-500"
+            >
+              <img
+                src="/img.png"
+                alt={person.name}
+                className="w-10 h-10 rounded-full border-2 border-violet-500 object-cover"
+              />
+              <div>
+                <div className="font-bold text-gray-700">{person.name}</div>
+                <div className="text-gray-600">{person.ageInYears} years old</div>
+              </div>
+            </Link>
+          ))
+        ) : (
+          <p className="text-gray-500 italic p-3">No people match the minimum age filter.</p>
+        )}
       </div>
 
       <Link to="/settings" className="text-violet-600 hover:underline text-sm">
